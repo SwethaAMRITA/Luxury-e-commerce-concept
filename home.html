@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Velvet Vault — Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* --- CURSOR RECTIFICATION CSS --- */
+.cursor { 
+  position: fixed; width: 10px; height: 10px; background: #d4af37; 
+  border-radius: 50%; pointer-events: none; z-index: 9999; 
+  mix-blend-mode: screen; transition: transform 0.1s; 
+}
+.cursor-ring { 
+  position: fixed; width: 32px; height: 32px; border: 1px solid rgba(212,175,55,0.4); 
+  border-radius: 50%; pointer-events: none; z-index: 9998; 
+  transition: transform 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67), border 0.3s; 
+}
+.particle-canvas {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1;
+}
+
+/* Shop hero */
+.shop-hero {
+  height: 300px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  border-bottom: 1px solid rgba(212,175,55,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.shop-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(202,166,255,0.06) 0%, transparent 70%);
+}
+.shop-hero-eyebrow {
+  font-size: 0.6rem; letter-spacing: 0.5em; text-transform: uppercase;
+  color: var(--lavender); margin-bottom: 1rem;
+}
+.shop-hero-title {
+  font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 5vw, 3.5rem);
+  background: linear-gradient(135deg, var(--cream), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* Filter bar */
+.filter-bar {
+  position: sticky; top: 74px; z-index: 100;
+  background: rgba(15,15,15,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212,175,55,0.08);
+  padding: 1rem 3rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+
+/* --- SEARCH BAR ADDITION --- */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  color: var(--cream);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  width: 200px;
+  transition: all 0.4s ease;
+  outline: none;
+}
+.search-input:focus {
+  border-color: var(--gold);
+  width: 280px;
+  background: rgba(212, 175, 55, 0.05);
+}
+.search-icon {
+  position: absolute;
+  left: 0.8rem;
+  font-size: 0.8rem;
+  color: rgba(212, 175, 55, 0.5);
+  pointer-events: none;
+}
+
+.category-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.cat-tab {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(212,175,55,0.2);
+  background: none;
+  color: rgba(245,240,230,0.5);
+  font-family: 'Raleway', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  cursor: none; transition: all 0.3s;
+}
+.cat-tab:hover, .cat-tab.active {
+  border-color: var(--gold); color: var(--gold);
+  background: rgba(212,175,55,0.08);
+}
+
+/* Product grid */
+.products-section { padding: 2rem 3rem 4rem; position: relative; z-index: 2; }
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  border: 1px solid rgba(212,175,55,0.1);
+  background: rgba(255,255,255,0.02);
+  position: relative; overflow: hidden;
+  transition: all 0.5s; cursor: none;
+}
+
+.product-img-wrap {
+  height: 350px;
+  background-color: #1a1a1a;
+  background-image: linear-gradient(90deg, #1a1a1a 0%, #222 50%, #1a1a1a 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+  position: relative; overflow: hidden;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.product-image {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 5;
+  transition: transform 1.2s cubic-bezier(0.2, 0, 0.2, 1);
+}
+.product-card:hover .product-image { transform: scale(1.08); }
+
+.product-info { padding: 1.5rem; }
+.product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--cream); margin-bottom: 0.5rem; }
+.product-price { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.1rem; }
+
+.btn-cart {
+  width: 100%; margin-top: 1.2rem; padding: 0.8rem;
+  border: 1px solid var(--gold-dim);
+  background: none; color: var(--gold);
+  font-family: 'Raleway', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  cursor: none; transition: all 0.3s;
+}
+.btn-cart:hover { background: var(--gold-dim); border-color: var(--gold); }
+</style>
+</head>
+<body>
+
+<canvas class="particle-canvas" id="particleCanvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">✦ The Velvet Vault</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Shop</a></li>
+    <li><a href="login.html">Login</a></li> <li><a href="about.html">Our Story</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="openCart()">🛍️ <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<div class="page-content">
+  <div class="shop-hero">
+    <p class="shop-hero-eyebrow">✦ Timeless Artistry</p>
+    <h1 class="shop-hero-title">The Master Collection</h1>
+  </div>
+
+  <div class="filter-bar">
+    <div class="category-tabs" id="categoryTabs">
+      <button class="cat-tab active" data-cat="all">All Pieces</button>
+      <button class="cat-tab" data-cat="earrings">Earrings</button>
+      <button class="cat-tab" data-cat="necklaces">Necklaces</button>
+      <button class="cat-tab" data-cat="watches">Timepieces</button>
+      <button class="cat-tab" data-cat="bracelets">Bracelets</button>
+      <button class="cat-tab" data-cat="others">Others</button>
+    </div>
+    
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="productSearch" class="search-input" placeholder="Find your treasure...">
+    </div>
+  </div>
+
+  <section class="products-section">
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+</div>
+
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <span class="cart-title">Your Selection</span>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <a href="purchase.html" class="btn-solid" style="display:block;text-align:center;text-decoration:none;margin-top:1rem">Proceed to Checkout</a>
+  </div>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<script src="shared.js"></script>
+<script>
+const PRODUCTS = [
+  { id:'p1', name:'Celestial Drop', category:'earrings', price:3499, tag:'Premium', img:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' },
+  { id:'p2', name:'Eclipse Hoops', category:'earrings', price:2199, tag:'Trending', img:'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80' },
+  { id:'p3', name:'Malathy', category:'bracelets', price:4299, tag:'Bestseller', img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80' },
+  { id:'p4', name:'Midnight Pearl', category:'necklaces', price:8999, tag:'Premium', img:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80' },
+  { id:'p5', name:'Royal Chrono', category:'watches', price:15499, tag:'Premium', img:'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80' },
+  { id:'p6', name:'Lunar Pendant', category:'others', price:5600, tag:'Trending', img:'https://images.unsplash.com/photo-1512163143273-bde0e3cc7407?auto=format&fit=crop&w=600&q=80' },
+  { id:'p9', name:'Geetha', category:'necklaces', price:3100, tag:'Trending', img:'https://images.unsplash.com/photo-1589128777073-263566ae5e4d?auto=format&fit=crop&w=600&q=80' },
+  { id:'p10', name:'Diamond Studs', category:'necklaces', price:12500, tag:'Premium', img:'https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=600&q=80' },
+  { id:'p11', name:'Oceanic Blue', category:'watches', price:14200, tag:'Bestseller', img:'https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=600&q=80' },
+  { id:'p13', name:'Amethyst Drop', category:'necklaces', price:6700, tag:'Premium', img:'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=600&q=80' },
+  { id:'p14', name:'Gold Vintage', category:'others', price:1999, tag:'Bestseller', img:'https://images.unsplash.com/photo-1616150638538-ffb0679a3fc4?auto=format&fit=crop&w=600&q=80' },
+  { id:'p16', name:'Megalya', category:'bracelets', price:13400, tag:'Premium', img:'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=600&q=80' },
+  { id:'p17', name:'Silver Dial', category:'watches', price:11500, tag:'Trending', img:'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600&q=80' },
+  { id:'p18', name:'Pearl Cuff', category:'necklaces', price:5900, tag:'Premium', img:'https://images.unsplash.com/photo-1531995811006-35cb42e1a022?auto=format&fit=crop&w=600&q=80' },
+  { id:'p19', name:'Snake Chain', category:'necklaces', price:2700, tag:'Trending', img:'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=600&q=80' },
+  { id:'p20', name:'Sapphire Studs', category:'earrings', price:8200, tag:'Premium', img:'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=600&q=80' },
+  { id:'p21', name:'Quartz Pendant', category:'necklaces', price:4500, tag:'Trending', img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80' },
+  { id:'p23', name:'Topaz Drop', category:'necklaces', price:18000, tag:'Premium', img:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80' },
+  { id:'p25', name:'SV MAGIC', category:'earrings', price:3900, tag:'Trending', img:'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=600&q=80' },
+  { id:'p26', name:'Titanium Pilot', category:'watches', price:32000, tag:'Premium', img:'https://images.unsplash.com/photo-1495856458515-0637185db551?auto=format&fit=crop&w=600&q=80' },
+  { id:'p27', name:'Sunburst Studs', category:'necklaces', price:7600, tag:'Premium', img:'https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?auto=format&fit=crop&w=600&q=80' },
+  { id:'p28', name:'Aviator Chrono', category:'watches', price:12900, tag:'Trending', img:'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=600&q=80' },
+  { id:'p29', name:'Moonstone Halo', category:'necklaces', price:9400, tag:'Premium', img:'https://images.unsplash.com/photo-1589128777073-263566ae5e4d?auto=format&fit=crop&w=600&q=80' }
+];
+
+function renderProducts(items) {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = items.map(p => `
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" class="product-image" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">₹${p.price.toLocaleString()}</div>
+        <button class="btn-cart" onclick='Cart.add(${JSON.stringify(p)})'>Add to Vault</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderProducts(PRODUCTS);
+
+// --- SEARCH & FILTER LOGIC ---
+const searchInput = document.getElementById('productSearch');
+let currentCategory = 'all';
+
+function updateDisplay() {
+  const searchTerm = searchInput.value.toLowerCase();
+  const filtered = PRODUCTS.filter(p => {
+    const matchesCategory = currentCategory === 'all' || p.category === currentCategory;
+    const matchesSearch = p.name.toLowerCase().includes(searchTerm);
+    return matchesCategory && matchesSearch;
+  });
+  renderProducts(filtered);
+}
+
+searchInput.addEventListener('input', updateDisplay);
+
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentCategory = tab.dataset.cat;
+    updateDisplay();
+  });
+});
+
+(function() {
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 5 + 'px';
+    cursor.style.top = my - 5 + 'px';
+  });
+
+  function loop() {
+    rx += (mx - rx - 16) * 0.15;
+    ry += (my - ry - 16) * 0.15;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  document.body.addEventListener('mouseover', e => {
+    // Custom cursor hover now includes nav links
+    if (e.target.closest('a, button, .product-card, .cat-tab, .search-input')) {
+      cursor.style.transform = 'scale(2)';
+      ring.style.transform = 'scale(1.5)';
+    }
+  });
+  document.body.addEventListener('mouseout', e => {
+    if (e.target.closest('a, button, .product-card, .cat-tab, .search-input')) {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Velvet Vault — Elegance is not worn. It is felt.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0f0f0f;
+    --gold: #d4af37;
+    --gold-light: #e8cb6a;
+    --lavender: #caa6ff;
+    --cream: #f5f0e6;
+    --deep-purple: #1a0a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Raleway', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(212,175,55,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+  }
+
+  /* Animated gradient background */
+  .bg-gradient {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, #1a0a2e 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, #0d0520 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, #0f0a1a 0%, transparent 60%),
+                #0f0f0f;
+    animation: bgShift 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgShift {
+    0% { filter: hue-rotate(0deg) brightness(1); }
+    50% { filter: hue-rotate(15deg) brightness(1.05); }
+    100% { filter: hue-rotate(-10deg) brightness(0.95); }
+  }
+
+  /* Mist / nebula overlay */
+  .mist {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 30% 60%, rgba(202,166,255,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 70% 30%, rgba(212,175,55,0.05) 0%, transparent 70%);
+    animation: mistFloat 15s ease-in-out infinite alternate;
+  }
+  @keyframes mistFloat {
+    0% { transform: scale(1) translateY(0); opacity: 0.7; }
+    100% { transform: scale(1.1) translateY(-20px); opacity: 1; }
+  }
+
+  /* Particle canvas */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+  /* Main content */
+  .hero {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  /* Logo emblem */
+  .emblem {
+    width: 80px; height: 80px;
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 2.5rem;
+    animation: emblemPulse 4s ease-in-out infinite, fadeInDown 1.5s ease forwards;
+    opacity: 0;
+    position: relative;
+  }
+  .emblem::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 50%;
+    animation: emblemPulse 4s ease-in-out infinite 0.5s;
+  }
+  .emblem-v {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212,175,55,0.8);
+  }
+  @keyframes emblemPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.2), 0 0 60px rgba(212,175,55,0.05); }
+    50% { box-shadow: 0 0 40px rgba(212,175,55,0.4), 0 0 80px rgba(212,175,55,0.15); }
+  }
+
+  .brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 8vw, 7rem);
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    line-height: 1;
+    animation: fadeInUp 1.5s ease 0.3s forwards;
+    opacity: 0;
+    text-shadow: 0 0 60px rgba(212,175,55,0.3);
+    background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 40%, var(--cream) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+    animation: fadeInUp 1.5s ease 0.3s forwards, shimmer 6s ease-in-out 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    animation: fadeIn 1.5s ease 0.7s forwards;
+    opacity: 0;
+  }
+  .divider-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .divider-line:last-child {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+  .divider-diamond {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: rgba(245,240,230,0.8);
+    animation: fadeIn 1.5s ease 1s forwards;
+    opacity: 0;
+    text-shadow: 0 0 30px rgba(202,166,255,0.4);
+  }
+
+  .sub-tagline {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 200;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(202,166,255,0.6);
+    margin-top: 0.8rem;
+    animation: fadeIn 1.5s ease 1.3s forwards;
+    opacity: 0;
+  }
+
+  .cta-wrapper {
+    margin-top: 3.5rem;
+    animation: fadeInUp 1.5s ease 1.5s forwards;
+    opacity: 0;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 3rem;
+    border: 1px solid rgba(212,175,55,0.5);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s ease;
+  }
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(202,166,255,0.1));
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+  .cta-btn:hover::before { transform: translateX(0); }
+  .cta-btn:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 40px rgba(212,175,55,0.25), inset 0 0 40px rgba(212,175,55,0.05);
+    letter-spacing: 0.45em;
+  }
+  .cta-arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+  .cta-btn:hover .cta-arrow { transform: translateX(5px); }
+
+  /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    animation: orbFloat linear infinite;
+  }
+  .orb-1 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(202,166,255,0.12), transparent);
+    top: -100px; left: -100px;
+    animation-duration: 20s;
+  }
+  .orb-2 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(212,175,55,0.1), transparent);
+    bottom: -50px; right: 10%;
+    animation-duration: 15s;
+    animation-delay: -8s;
+  }
+  .orb-3 {
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(202,166,255,0.08), transparent);
+    top: 40%; right: -50px;
+    animation-duration: 18s;
+    animation-delay: -5s;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    25% { transform: translateY(-30px) translateX(20px); }
+    50% { transform: translateY(-10px) translateX(-20px); }
+    75% { transform: translateY(20px) translateX(10px); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Bottom inscription */
+  .inscription {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: rgba(212,175,55,0.3);
+    animation: fadeIn 2s ease 2.5s forwards;
+    opacity: 0;
+    white-space: nowrap;
+  }
+
+  /* --- LINK STYLING FOR THE TOP RIGHT --- */
+  .corner-deco {
+    position: fixed;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: rgba(202,166,255,0.3);
+    animation: fadeIn 2s ease 2.5s forwards;
+    opacity: 0;
+    z-index: 20;
+  }
+  .corner-deco.tl { top: 2rem; left: 2rem; }
+  .corner-deco.tr { top: 2rem; right: 2rem; text-align: right; }
+  
+  .corner-deco a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: none;
+  }
+  .corner-deco a:hover {
+    color: var(--cream);
+    text-shadow: 0 0 10px var(--gold);
+  }
+
+  /* Loading overlay */
+  .loader {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: loaderFade 0.8s ease 1s forwards;
+  }
+  .loader-v {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(212,175,55,0.8);
+    animation: loaderPulse 0.8s ease-in-out;
+  }
+  @keyframes loaderPulse {
+    0% { opacity: 0; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes loaderFade {
+    to { opacity: 0; pointer-events: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="loader"><span class="loader-v">✦</span></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="bg-gradient"></div>
+<div class="mist"></div>
+<canvas id="particles"></canvas>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="corner-deco tl">EST. MMXXIV<br>✦ LUXURY</div>
+
+<div class="corner-deco tr">
+  <a href="login.html">MEMBER LOGIN</a><br>
+  COLLECTION ✦
+</div>
+
+<main class="hero">
+  <div class="emblem">
+    <span class="emblem-v">V</span>
+  </div>
+
+  <h1 class="brand-name">The Velvet Vault</h1>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="tagline">"Elegance is not worn. It is felt."</p>
+  <p class="sub-tagline">Curated Luxury Accessories</p>
+
+  <div class="cta-wrapper">
+    <a href="home.html" class="cta-btn">
+      Enter the Vault <span class="cta-arrow">→</span>
+    </a>
+  </div>
+</main>
+
+<div class="inscription">✦ &nbsp; The Velvet Vault &nbsp; ✦ &nbsp; Luxury Accessories &nbsp; ✦</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX - 6 + 'px';
+  cursor.style.top = mouseY - 6 + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX - 18) * 0.12;
+  ringY += (mouseY - ringY - 18) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Particle system
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+const count = 120;
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.3;
+    this.speedY = -(Math.random() * 0.4 + 0.1);
+    this.speedX = (Math.random() - 0.5) * 0.2;
+    this.life = 0;
+    this.maxLife = Math.random() * 200 + 100;
+    const r = Math.random();
+    if (r < 0.5) this.color = `rgba(212,175,55,`;
+    else if (r < 0.8) this.color = `rgba(202,166,255,`;
+    else this.color = `rgba(245,240,230,`;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.life++;
+    if (this.life > this.maxLife || this.y < -10) this.reset();
+  }
+  draw() {
+    const alpha = Math.sin((this.life / this.maxLife) * Math.PI) * 0.7;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color + alpha + ')';
+    ctx.shadowBlur = 6;
+    ctx.shadowColor = this.color + '0.5)';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+for (let i = 0; i < count; i++) {
+  const p = new Particle();
+  p.life = Math.random() * p.maxLife;
+  particles.push(p);
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// Hover effect on CTA and login link
+const interactiveElements = document.querySelectorAll('.cta-btn, .corner-deco a');
+interactiveElements.forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    ring.style.transform = 'scale(1.5)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    ring.style.transform = 'scale(1)';
+  });
+});
+</script>
+</body>
+</html>

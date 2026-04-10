@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Velvet Vault — Access</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* --- CONSISTENT BACKGROUND & CURSOR CSS --- */
+:root {
+  --black: #0f0f0f;
+  --gold: #d4af37;
+  --gold-light: #e8cb6a;
+  --lavender: #caa6ff;
+  --cream: #f5f0e6;
+}
+
+body { 
+  background: var(--black);
+  margin: 0;
+  overflow: hidden; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  min-height: 100vh; 
+  cursor: none; /* Hide default cursor */
+}
+
+.cursor { 
+  position: fixed; width: 10px; height: 10px; background: var(--gold); 
+  border-radius: 50%; pointer-events: none; z-index: 9999; 
+  mix-blend-mode: screen; transition: transform 0.1s; 
+}
+.cursor-ring { 
+  position: fixed; width: 32px; height: 32px; border: 1px solid rgba(212,175,55,0.4); 
+  border-radius: 50%; pointer-events: none; z-index: 9998; 
+  transition: transform 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67); 
+}
+
+/* Animated background elements from Home/Index */
+.bg-gradient {
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, #1a0a2e 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, #0d0520 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, #0f0a1a 0%, transparent 60%),
+              #0f0f0f;
+}
+.mist {
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 60%, rgba(202,166,255,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 70% 30%, rgba(212,175,55,0.05) 0%, transparent 70%);
+}
+.particle-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+.orb { position: fixed; border-radius: 50%; filter: blur(60px); pointer-events: none; opacity: 0.5; }
+.orb-1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(202,166,255,0.12), transparent); top: -100px; left: -100px; }
+
+/* Login Card Styling */
+.login-wrap {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 440px;
+  padding: 2rem;
+}
+
+.login-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(212,175,55,0.15);
+  padding: 3rem;
+  position: relative;
+}
+
+.login-emblem {
+  text-align: center; margin-bottom: 1.5rem;
+  font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+.login-emblem-icon {
+  width: 50px; height: 50px; border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.8rem; font-size: 1.2rem;
+}
+
+.login-title {
+  font-family: 'Cinzel', serif; font-size: 1.4rem; text-align: center;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--cream), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  text-align: center; color: rgba(245,240,230,0.4); font-size: 0.85rem; margin-bottom: 2rem;
+}
+
+.form-group { margin-bottom: 1.2rem; position: relative; }
+.form-label {
+  display: block; font-family: 'Raleway', sans-serif;
+  font-size: 0.55rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: rgba(212,175,55,0.6); margin-bottom: 0.6rem;
+}
+.form-input {
+  width: 100%; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.15);
+  border-bottom: 1px solid rgba(212,175,55,0.3);
+  color: var(--cream); font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  padding: 0.8rem 1rem; outline: none; transition: all 0.4s; box-sizing: border-box;
+}
+
+.form-input:focus { border-color: rgba(212,175,55,0.5); background: rgba(212,175,55,0.03); }
+
+.hidden-field { display: none; }
+
+.login-btn {
+  width: 100%; padding: 1rem;
+  background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(202,166,255,0.1));
+  border: 1px solid rgba(212,175,55,0.4);
+  color: var(--gold); font-family: 'Cinzel', serif;
+  font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+  cursor: none; margin-top: 1rem; transition: all 0.3s;
+}
+.login-btn:hover { background: rgba(212,175,55,0.1); border-color: var(--gold); }
+
+.form-error { font-size: 0.6rem; color: #ff8080; margin-top: 0.3rem; display: none; }
+.show { display: block; }
+
+.login-alt {
+  text-align: center; font-family: 'Raleway', sans-serif;
+  font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(245,240,230,0.4); margin-top: 1.5rem;
+}
+.login-alt a { color: var(--gold); text-decoration: none; cursor: none; }
+
+.login-success { display: none; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="mist"></div>
+<canvas class="particle-canvas" id="particleCanvas"></canvas>
+<div class="orb orb-1"></div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-emblem">
+        <div class="login-emblem-icon">✦</div>
+        <div>The Velvet Vault</div>
+    </div>
+
+    <div id="authForm">
+      <h1 id="mainTitle" class="login-title">Welcome Back</h1>
+      <p id="mainSubtitle" class="login-subtitle">Enter your credentials to access the vault</p>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" id="email" placeholder="your@email.com">
+        <div class="form-error" id="emailError">Please enter a valid email</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="password" placeholder="Your secret key…">
+        <div class="form-error" id="pwError">Password must be at least 6 characters</div>
+      </div>
+
+      <div class="form-group hidden-field" id="confirmGroup">
+        <label class="form-label">Confirm Password</label>
+        <input class="form-input" type="password" id="confirmPassword" placeholder="Repeat secret key…">
+        <div class="form-error" id="confirmError">Passwords do not match</div>
+      </div>
+
+      <button class="login-btn" id="submitBtn" onclick="handleSubmit()">Enter the Vault →</button>
+
+      <div class="login-alt">
+        <span id="toggleText">New to the vault?</span> 
+        <a id="toggleLink" onclick="toggleMode()">Create an account</a>
+        <br><br>
+        <a href="home.html">Continue as guest →</a>
+      </div>
+    </div>
+
+    <div class="login-success" id="loginSuccess">
+      <div class="login-emblem-icon">✦</div>
+      <h2 class="login-title">Welcome</h2>
+      <p class="login-subtitle">The vault is open for you.</p>
+      <a href="home.html" class="login-btn" style="display:inline-block; text-decoration:none; text-align:center;">Explore Collection</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- CURSOR LOGIC ---
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 5 + 'px';
+  cursor.style.top = my - 5 + 'px';
+});
+
+function loop() {
+  rx += (mx - rx - 16) * 0.15;
+  ry += (my - ry - 16) * 0.15;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(loop);
+}
+loop();
+
+// Hover interactions
+document.body.addEventListener('mouseover', e => {
+  if (e.target.closest('a, button, .form-input')) {
+    cursor.style.transform = 'scale(2)';
+    ring.style.transform = 'scale(1.5)';
+  }
+});
+document.body.addEventListener('mouseout', e => {
+  if (e.target.closest('a, button, .form-input')) {
+    cursor.style.transform = 'scale(1)';
+    ring.style.transform = 'scale(1)';
+  }
+});
+
+// --- PARTICLE SYSTEM ---
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.3;
+    this.speedY = -(Math.random() * 0.4 + 0.1);
+    this.life = 0;
+    this.maxLife = Math.random() * 200 + 100;
+    this.color = Math.random() < 0.5 ? 'rgba(212,175,55,' : 'rgba(202,166,255,';
+  }
+  update() {
+    this.y += this.speedY;
+    this.life++;
+    if (this.life > this.maxLife || this.y < -10) this.reset();
+  }
+  draw() {
+    const alpha = Math.sin((this.life / this.maxLife) * Math.PI) * 0.5;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color + alpha + ')';
+    ctx.fill();
+  }
+}
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+function animate() {
+  ctx.clearRect(0,0,canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// --- FORM LOGIC ---
+let isLogin = true;
+function toggleMode() {
+  isLogin = !isLogin;
+  const title = document.getElementById('mainTitle');
+  const subtitle = document.getElementById('mainSubtitle');
+  const confirmField = document.getElementById('confirmGroup');
+  const submitBtn = document.getElementById('submitBtn');
+  const toggleText = document.getElementById('toggleText');
+  const toggleLink = document.getElementById('toggleLink');
+
+  if (isLogin) {
+    title.innerText = "Welcome Back";
+    subtitle.innerText = "Enter your credentials to access the vault";
+    confirmField.classList.add('hidden-field');
+    submitBtn.innerText = "Enter the Vault →";
+    toggleText.innerText = "New to the vault?";
+    toggleLink.innerText = "Create an account";
+  } else {
+    title.innerText = "Join the Vault";
+    subtitle.innerText = "Create an account to save your treasures";
+    confirmField.classList.remove('hidden-field');
+    submitBtn.innerText = "Create Account →";
+    toggleText.innerText = "Already a member?";
+    toggleLink.innerText = "Login instead";
+  }
+}
+
+function handleSubmit() {
+  const email = document.getElementById('email').value.trim();
+  const pw = document.getElementById('password').value;
+  let valid = true;
+  document.querySelectorAll('.form-error').forEach(e => e.classList.remove('show'));
+  if (!email.includes('@')) { document.getElementById('emailError').classList.add('show'); valid = false; }
+  if (pw.length < 6) { document.getElementById('pwError').classList.add('show'); valid = false; }
+  
+  if (valid) {
+    document.getElementById('authForm').style.display = 'none';
+    document.getElementById('loginSuccess').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>

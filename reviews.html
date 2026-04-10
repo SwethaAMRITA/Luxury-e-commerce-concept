@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Velvet Vault — Reviews</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.reviews-hero {
+  padding: 5rem 3rem 3rem; text-align: center;
+}
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 2.5rem;
+}
+.stat-item { text-align: center; }
+.stat-number { font-family: 'Cinzel', serif; font-size: 2.5rem; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 0.55rem; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(245,240,230,0.4); margin-top: 0.3rem; }
+
+.reviews-section { padding: 2rem 3rem 5rem; max-width: 1100px; margin: 0 auto; }
+
+.reviews-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+}
+.reviews-count { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(245,240,230,0.4); }
+.write-review-btn {
+  padding: 0.6rem 1.5rem;
+  border: 1px solid rgba(202,166,255,0.3);
+  background: none; color: var(--lavender);
+  font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em;
+  text-decoration: none; cursor: none; transition: all 0.3s;
+  display: inline-block;
+}
+.write-review-btn:hover { background: rgba(202,166,255,0.05); box-shadow: 0 0 20px rgba(202,166,255,0.1); }
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Review card */
+.review-card {
+  border: 1px solid rgba(212,175,55,0.1);
+  background: rgba(255,255,255,0.02);
+  padding: 1.8rem;
+  position: relative; overflow: hidden;
+  animation: fadeInUp 0.6s ease forwards; opacity: 0;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.review-card:hover {
+  border-color: rgba(212,175,55,0.25);
+  box-shadow: 0 8px 40px rgba(212,175,55,0.07);
+}
+.review-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212,175,55,0.2), transparent);
+}
+
+/* New badge for freshly submitted */
+.review-card.new-review {
+  border-color: rgba(202,166,255,0.25);
+  animation: newReviewGlow 3s ease, fadeInUp 0.6s ease forwards;
+}
+@keyframes newReviewGlow {
+  0%,100% { box-shadow: 0 0 20px rgba(202,166,255,0.1); }
+  50% { box-shadow: 0 0 50px rgba(202,166,255,0.25); }
+}
+
+.review-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+.reviewer-info {}
+.reviewer-name { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.12em; color: var(--cream); }
+.reviewer-product { font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(202,166,255,0.5); margin-top: 0.2rem; }
+
+.verified-badge {
+  display: flex; align-items: center; gap: 0.3rem;
+  font-size: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(212,175,55,0.6); padding: 0.2rem 0.5rem;
+  border: 1px solid rgba(212,175,55,0.15);
+  background: rgba(212,175,55,0.03);
+  white-space: nowrap;
+}
+
+.review-stars { font-size: 1rem; letter-spacing: 0.1rem; margin-bottom: 1rem; }
+.review-body {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.95rem; line-height: 1.8;
+  color: rgba(245,240,230,0.7);
+}
+.review-quote-mark {
+  font-family: 'Cinzel', serif; font-size: 3rem; color: rgba(212,175,55,0.1);
+  line-height: 0; margin-bottom: 1rem; user-select: none;
+}
+.review-date { font-size: 0.55rem; color: rgba(245,240,230,0.2); margin-top: 1rem; letter-spacing: 0.2em; }
+
+/* Empty state */
+.no-reviews {
+  grid-column: 1/-1; text-align: center; padding: 5rem 2rem;
+}
+.no-reviews-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+.no-reviews-msg { font-family: 'Cormorant Garamond', serif; font-style: italic; color: rgba(245,240,230,0.3); margin-bottom: 2rem; }
+
+/* Rating bar */
+.rating-breakdown {
+  max-width: 400px; margin: 0 auto 3rem;
+  padding: 2rem; border: 1px solid rgba(212,175,55,0.1); background: rgba(255,255,255,0.02);
+}
+.rating-row { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
+.rating-row-label { font-size: 0.7rem; color: rgba(245,240,230,0.5); width: 40px; }
+.rating-bar-wrap { flex: 1; height: 4px; background: rgba(255,255,255,0.05); position: relative; }
+.rating-bar-fill { height: 100%; background: linear-gradient(to right, var(--gold), var(--gold-light)); transition: width 1s ease; }
+.rating-row-count { font-size: 0.65rem; color: rgba(245,240,230,0.3); width: 20px; text-align: right; }
+
+@media (max-width: 768px) {
+  .reviews-hero, .reviews-section { padding: 3rem 1.5rem; }
+  .reviews-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<canvas class="particle-canvas" id="particleCanvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">✦ The Velvet Vault</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Shop</a></li>
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="reviews.html" style="color:var(--gold)">Reviews</a></li>
+    <li><a href="feedback.html">Leave Review</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="openCart()" style="position:relative">🛍️ <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+  </div>
+</nav>
+<div class="cart-panel" id="cartPanel"><div class="cart-header"><span class="cart-title">Your Vault ✦</span><button class="cart-close" onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cartTotal">₹0</span></div><a href="purchase.html" class="btn-solid" style="display:block;text-align:center;text-decoration:none">Checkout →</a></div></div>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<div class="page-content">
+  <div class="reviews-hero">
+    <p style="font-size:0.6rem;letter-spacing:0.5em;text-transform:uppercase;color:var(--lavender);margin-bottom:0.7rem">✦ From Our Patrons</p>
+    <h1 style="font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);background:linear-gradient(135deg,var(--cream),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem">The Vault Speaks</h1>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(245,240,230,0.5)">Words from those who carry a piece of us with them</p>
+    <div class="section-divider" style="margin:1.5rem 0">
+      <div class="sdiv-line"></div><div class="sdiv-dot"></div><div class="sdiv-line rev"></div>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat-item"><div class="stat-number" id="avgRating">—</div><div class="stat-label">Avg Rating</div></div>
+      <div class="stat-item"><div class="stat-number" id="totalReviews">—</div><div class="stat-label">Reviews</div></div>
+      <div class="stat-item"><div class="stat-number" id="fiveStars">—</div><div class="stat-label">5 Star Reviews</div></div>
+    </div>
+  </div>
+
+  <div class="reviews-section">
+    <div class="rating-breakdown" id="ratingBreakdown"></div>
+
+    <div class="reviews-toolbar">
+      <span class="reviews-count" id="reviewsCount">Loading…</span>
+      <a href="feedback.html" class="write-review-btn">✦ Write a Review</a>
+    </div>
+
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">✦ The Velvet Vault ✦</div>
+    <div class="footer-links">
+      <a href="home.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="feedback.html">Feedback</a><a href="reviews.html">Reviews</a>
+    </div>
+    <p class="footer-copy">© 2026 The Velvet Vault. Luxury redefined.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="shared.js"></script>
+<script>
+// Pre-seeded reviews
+const SEED_REVIEWS = [
+  { id: 1, name: 'Priya M.', product: 'Luminary Gold Pendant', rating: 5, comment: 'Received as a birthday gift and I have not taken it off since. The craftsmanship is otherworldly — every detail speaks of intention. Truly a piece with soul.', date: '12 January 2026' },
+  { id: 2, name: 'Rahel T.', product: 'Celestial Drop Earrings', rating: 5, comment: 'The packaging alone was an experience. The earrings? Breathtaking. I wore them to a gala and received more compliments than the guest of honour.', date: '28 February 2026' },
+  { id: 3, name: 'Sana K.', product: 'Velvet Chain Bracelet', rating: 4, comment: 'Quality is exceptional. The gold catches light beautifully. Delivery was swift and the unboxing felt like unwrapping a secret.', date: '5 March 2026' },
+  { id: 4, name: 'Diya R.', product: 'Noir Evening Clutch', rating: 5, comment: 'This clutch is a statement. I carried it to three different events and it elevated every outfit. Worth every rupee and more.', date: '19 March 2026' },
+  { id: 5, name: 'Ayesha N.', product: 'Pearl Whisper Bangle', rating: 5, comment: 'Gifted this to my mother and she cried. The gentle elegance of it — it\'s not just a bangle, it\'s a feeling preserved in gold.', date: '2 April 2026' },
+  { id: 6, name: 'Kavya S.', product: 'Rose Moonrise Watch', rating: 4, comment: 'Exquisite timepiece. The rose gold dial glows in any light. Customer service was also prompt and thoughtful in their response.', date: '15 April 2026' },
+];
+
+function loadReviews() {
+  const userReviews = JSON.parse(localStorage.getItem('vv_reviews') || '[]');
+  return [...userReviews, ...SEED_REVIEWS];
+}
+
+function calcAvg(reviews) {
+  if (!reviews.length) return 0;
+  return (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
+}
+
+function renderReviews() {
+  const reviews = loadReviews();
+  const userReviewIds = JSON.parse(localStorage.getItem('vv_reviews') || '[]').map(r => r.id);
+
+  // Stats
+  const avg = calcAvg(reviews);
+  const fives = reviews.filter(r => r.rating === 5).length;
+  document.getElementById('avgRating').textContent = avg + ' ⭐';
+  document.getElementById('totalReviews').textContent = reviews.length;
+  document.getElementById('fiveStars').textContent = fives;
+  document.getElementById('reviewsCount').textContent = `${reviews.length} review${reviews.length !== 1 ? 's' : ''}`;
+
+  // Rating breakdown
+  const breakdown = document.getElementById('ratingBreakdown');
+  const maxCount = Math.max(...[5,4,3,2,1].map(n => reviews.filter(r => r.rating === n).length));
+  breakdown.innerHTML = [5,4,3,2,1].map(n => {
+    const count = reviews.filter(r => r.rating === n).length;
+    const pct = maxCount ? (count / maxCount) * 100 : 0;
+    return `<div class="rating-row">
+      <span class="rating-row-label">${n} ⭐</span>
+      <div class="rating-bar-wrap"><div class="rating-bar-fill" style="width:${pct}%"></div></div>
+      <span class="rating-row-count">${count}</span>
+    </div>`;
+  }).join('');
+
+  // Grid
+  const grid = document.getElementById('reviewsGrid');
+  if (!reviews.length) {
+    grid.innerHTML = `<div class="no-reviews">
+      <div class="no-reviews-icon">💌</div>
+      <p class="no-reviews-msg">No reviews yet. Be the first to share your experience.</p>
+      <a href="feedback.html" class="write-review-btn">Leave a Review →</a>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = reviews.map((r, i) => `
+    <div class="review-card ${userReviewIds.includes(r.id) ? 'new-review' : ''}" style="animation-delay:${i * 0.08}s">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <div class="reviewer-name">${r.name}</div>
+          <div class="reviewer-product">${r.product}</div>
+        </div>
+        <div class="verified-badge">✓ Verified Buyer</div>
+      </div>
+      <div class="review-stars">${'⭐'.repeat(r.rating)}</div>
+      <div class="review-quote-mark">"</div>
+      <p class="review-body">${r.comment}</p>
+      <div class="review-date">${r.date}</div>
+      ${userReviewIds.includes(r.id) ? '<div style="margin-top:0.7rem;font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--lavender)">✦ Just submitted</div>' : ''}
+    </div>`).join('');
+}
+
+renderReviews();
+
+// Live poll — check every 2s for new reviews (simulates real-time)
+setInterval(() => { renderReviews(); }, 3000);
+</script>
+</body>
+</html>

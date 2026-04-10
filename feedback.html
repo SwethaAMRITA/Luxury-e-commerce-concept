@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Velvet Vault — Feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.feedback-page {
+  max-width: 700px; margin: 0 auto;
+  padding: 5rem 2rem 4rem;
+  min-height: 80vh;
+}
+.page-eyebrow { font-size: 0.6rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--lavender); margin-bottom: 0.7rem; text-align: center; }
+.page-title {
+  font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 4vw, 3rem); text-align: center;
+  background: linear-gradient(135deg, var(--cream), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 0.5rem;
+}
+.page-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; text-align: center; color: rgba(245,240,230,0.5); margin-bottom: 3rem; }
+
+.feedback-card {
+  border: 1px solid rgba(212,175,55,0.12);
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(20px);
+  padding: 3rem;
+  position: relative;
+}
+.feedback-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212,175,55,0.3), transparent);
+}
+
+/* Stars */
+.stars-label { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(212,175,55,0.5); margin-bottom: 1rem; }
+.stars {
+  display: flex; gap: 0.5rem; margin-bottom: 2rem;
+}
+.star {
+  font-size: 2rem; cursor: none; transition: all 0.2s;
+  filter: grayscale(1) opacity(0.3);
+  user-select: none;
+}
+.star.hovered, .star.active { filter: grayscale(0) opacity(1); transform: scale(1.2); }
+.star.active { text-shadow: 0 0 20px rgba(212,175,55,0.6); }
+
+.star-label {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: rgba(245,240,230,0.4); font-size: 0.85rem; margin-left: 0.5rem;
+  transition: color 0.3s;
+}
+
+.form-group { margin-bottom: 1.5rem; }
+.form-label { display: block; font-size: 0.55rem; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(212,175,55,0.5); margin-bottom: 0.7rem; }
+.form-input {
+  width: 100%; background: rgba(255,255,255,0.02);
+  border: none; border-bottom: 1px solid rgba(212,175,55,0.2);
+  color: var(--cream); font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  padding: 0.7rem 0; outline: none; transition: border-color 0.3s;
+}
+.form-input:focus { border-color: rgba(212,175,55,0.5); }
+.form-input::placeholder { color: rgba(245,240,230,0.2); font-style: italic; }
+textarea.form-input {
+  resize: none; height: 120px; padding: 0.7rem;
+  border: 1px solid rgba(212,175,55,0.1); border-bottom: 1px solid rgba(212,175,55,0.2);
+  margin-top: 0.3rem;
+}
+
+.product-select {
+  width: 100%; background: rgba(10,10,10,0.8);
+  border: 1px solid rgba(212,175,55,0.15); border-bottom: 1px solid rgba(212,175,55,0.3);
+  color: rgba(245,240,230,0.7); font-family: 'Raleway', sans-serif; font-size: 0.75rem;
+  padding: 0.7rem; outline: none; cursor: none;
+}
+.product-select option { background: #1a1a1a; }
+
+.submit-btn {
+  width: 100%; padding: 1rem;
+  background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(202,166,255,0.08));
+  border: 1px solid rgba(212,175,55,0.35);
+  color: var(--gold); font-family: 'Cinzel', serif;
+  font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+  cursor: none; transition: all 0.4s; overflow: hidden; position: relative;
+}
+.submit-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(212,175,55,0.1); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.submit-btn.loading::before { transform: scaleX(1); }
+.submit-btn:hover { box-shadow: 0 0 30px rgba(212,175,55,0.2); }
+
+/* Success */
+.feedback-success {
+  display: none; text-align: center; padding: 3rem 0;
+  animation: fadeIn 0.6s ease;
+}
+.feedback-success.show { display: block; }
+.success-stars { font-size: 2rem; letter-spacing: 0.3rem; margin-bottom: 1.5rem; }
+.success-msg { font-family: 'Cormorant Garamond', serif; font-style: italic; color: rgba(245,240,230,0.7); font-size: 1.05rem; margin-bottom: 2rem; }
+
+.go-reviews {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border: 1px solid rgba(202,166,255,0.3);
+  background: none; color: var(--lavender);
+  font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.2em;
+  text-decoration: none; cursor: none; transition: all 0.3s;
+}
+.go-reviews:hover { background: rgba(202,166,255,0.05); }
+</style>
+</head>
+<body>
+<canvas class="particle-canvas" id="particleCanvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">✦ The Velvet Vault</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Shop</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="feedback.html" style="color:var(--gold)">Feedback</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="openCart()" style="position:relative">🛍️ <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+  </div>
+</nav>
+<div class="cart-panel" id="cartPanel"><div class="cart-header"><span class="cart-title">Your Vault ✦</span><button class="cart-close" onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cartTotal">₹0</span></div><a href="purchase.html" class="btn-solid" style="display:block;text-align:center;text-decoration:none">Checkout →</a></div></div>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<div class="page-content">
+  <div class="feedback-page">
+    <p class="page-eyebrow">✦ Your Experience Matters</p>
+    <h1 class="page-title">Leave Feedback</h1>
+    <p class="page-sub">Help us craft a more perfect experience</p>
+
+    <div class="feedback-card">
+      <div id="feedbackForm">
+        <!-- Name -->
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" id="fbName" placeholder="How shall we call you?">
+        </div>
+
+        <!-- Product -->
+        <div class="form-group">
+          <label class="form-label">Product Purchased</label>
+          <select class="product-select" id="fbProduct">
+            <option value="">Select a piece…</option>
+            <option>Celestial Drop Earrings</option>
+            <option>Eclipse Hoop Collection</option>
+            <option>Velvet Chain Bracelet</option>
+            <option>Pearl Whisper Bangle</option>
+            <option>Gold Sovereign Cuff</option>
+            <option>Midnight Star Anklet</option>
+            <option>Noir Evening Clutch</option>
+            <option>Luminary Gold Pendant</option>
+            <option>Empress Collar Necklace</option>
+            <option>Velvet Noir Watch</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <!-- Stars -->
+        <div class="form-group">
+          <div class="stars-label">Your Rating</div>
+          <div style="display:flex;align-items:center;gap:0.5rem">
+            <div class="stars" id="starsContainer">
+              <span class="star" data-val="1">⭐</span>
+              <span class="star" data-val="2">⭐</span>
+              <span class="star" data-val="3">⭐</span>
+              <span class="star" data-val="4">⭐</span>
+              <span class="star" data-val="5">⭐</span>
+            </div>
+            <span class="star-label" id="starLabel">Tap to rate</span>
+          </div>
+        </div>
+
+        <!-- Comment -->
+        <div class="form-group">
+          <label class="form-label">Your Review</label>
+          <textarea class="form-input" id="fbComment" placeholder="Share your experience with the vault…"></textarea>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" onclick="submitFeedback()">
+          ✦ &nbsp; Submit Review &nbsp; ✦
+        </button>
+      </div>
+
+      <div class="feedback-success" id="feedbackSuccess">
+        <div class="success-stars" id="successStars"></div>
+        <h3 style="font-family:'Cinzel',serif;color:var(--gold);letter-spacing:0.2em;margin-bottom:0.7rem">Thank You</h3>
+        <p class="success-msg">Your review has been added to the vault. We're honoured by your trust.</p>
+        <a href="reviews.html" class="go-reviews">View All Reviews →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">✦ The Velvet Vault ✦</div>
+    <div class="footer-links">
+      <a href="home.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="feedback.html">Feedback</a><a href="reviews.html">Reviews</a>
+    </div>
+    <p class="footer-copy">© 2026 The Velvet Vault. Luxury redefined.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="shared.js"></script>
+<script>
+const LABELS = ['', 'Poor', 'Fair', 'Good', 'Great', 'Exceptional ✦'];
+let selectedRating = 0;
+
+const stars = document.querySelectorAll('.star');
+stars.forEach(star => {
+  star.addEventListener('mouseenter', () => {
+    const val = +star.dataset.val;
+    stars.forEach((s, i) => {
+      s.classList.toggle('hovered', i < val);
+    });
+    document.getElementById('starLabel').textContent = LABELS[val];
+    document.getElementById('starLabel').style.color = 'rgba(212,175,55,0.8)';
+  });
+  star.addEventListener('mouseleave', () => {
+    stars.forEach(s => s.classList.remove('hovered'));
+    document.getElementById('starLabel').textContent = selectedRating ? LABELS[selectedRating] : 'Tap to rate';
+    document.getElementById('starLabel').style.color = selectedRating ? 'rgba(212,175,55,0.8)' : 'rgba(245,240,230,0.4)';
+  });
+  star.addEventListener('click', () => {
+    selectedRating = +star.dataset.val;
+    stars.forEach((s, i) => {
+      s.classList.toggle('active', i < selectedRating);
+      s.classList.remove('hovered');
+    });
+    document.getElementById('starLabel').textContent = LABELS[selectedRating];
+  });
+});
+
+function submitFeedback() {
+  const name = document.getElementById('fbName').value.trim();
+  const product = document.getElementById('fbProduct').value;
+  const comment = document.getElementById('fbComment').value.trim();
+
+  if (!name) { showToast('Please enter your name'); return; }
+  if (!selectedRating) { showToast('Please select a rating'); return; }
+  if (!comment) { showToast('Please write a review'); return; }
+
+  // Save to localStorage
+  const reviews = JSON.parse(localStorage.getItem('vv_reviews') || '[]');
+  const newReview = {
+    id: Date.now(),
+    name,
+    product: product || 'The Velvet Vault',
+    rating: selectedRating,
+    comment,
+    date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+  };
+  reviews.unshift(newReview);
+  localStorage.setItem('vv_reviews', JSON.stringify(reviews));
+
+  // Animate submit
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.textContent = 'Submitting…';
+
+  setTimeout(() => {
+    document.getElementById('feedbackForm').style.opacity = '0';
+    document.getElementById('feedbackForm').style.transition = 'opacity 0.4s';
+    setTimeout(() => {
+      document.getElementById('feedbackForm').style.display = 'none';
+      document.getElementById('feedbackSuccess').classList.add('show');
+      document.getElementById('successStars').textContent = '⭐'.repeat(selectedRating);
+    }, 400);
+  }, 800);
+}
+</script>
+</body>
+</html>

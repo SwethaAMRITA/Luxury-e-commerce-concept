@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Velvet Vault — Our Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Parallax hero */
+.about-hero {
+  height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; position: relative;
+  overflow: hidden;
+}
+.about-hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(202,166,255,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 30%, rgba(212,175,55,0.08) 0%, transparent 50%);
+  will-change: transform;
+}
+.about-hero-content { position: relative; z-index: 2; }
+.about-eyebrow { font-size: 0.6rem; letter-spacing: 0.6em; text-transform: uppercase; color: var(--lavender); margin-bottom: 2rem; }
+.about-hero-title {
+  font-family: 'Cinzel', serif; font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 400; letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--cream), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 2rem;
+}
+.about-hero-quote {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2.5vw, 1.6rem);
+  font-style: italic; font-weight: 300;
+  color: rgba(245,240,230,0.75); max-width: 700px;
+  line-height: 1.8;
+}
+.scroll-hint {
+  position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  font-size: 0.55rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: rgba(212,175,55,0.4);
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, rgba(212,175,55,0.5), transparent);
+  animation: scrollAnim 2s ease-in-out infinite;
+}
+@keyframes scrollAnim { 0%,100% { transform: scaleY(1); opacity:1; } 50% { transform: scaleY(0.5); opacity:0.5; } }
+
+/* Story sections */
+.story-section {
+  min-height: 80vh;
+  display: flex; align-items: center;
+  padding: 6rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.story-section:nth-child(even) { flex-direction: row-reverse; }
+
+.story-text {
+  flex: 1; max-width: 500px;
+  opacity: 0; transform: translateX(-50px);
+  transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.story-section:nth-child(even) .story-text { transform: translateX(50px); }
+.story-text.visible { opacity: 1; transform: translateX(0); }
+
+.story-number {
+  font-family: 'Cinzel', serif; font-size: 5rem; font-weight: 600;
+  color: rgba(212,175,55,0.06); line-height: 1;
+  margin-bottom: -1rem; user-select: none;
+}
+.story-chapter { font-size: 0.55rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--lavender); margin-bottom: 1rem; }
+.story-heading {
+  font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 400; letter-spacing: 0.08em;
+  background: linear-gradient(135deg, var(--cream), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 1.5rem; line-height: 1.3;
+}
+.story-body {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+  line-height: 1.9; color: rgba(245,240,230,0.65);
+  font-weight: 300;
+}
+
+.story-visual {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+  opacity: 0; transform: scale(0.9);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+}
+.story-visual.visible { opacity: 1; transform: scale(1); }
+
+.visual-art {
+  width: 320px; height: 320px;
+  border: 1px solid rgba(212,175,55,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 70%);
+  animation: visualPulse 4s ease-in-out infinite;
+  overflow: hidden;
+}
+@keyframes visualPulse {
+  0%,100% { box-shadow: 0 0 40px rgba(212,175,55,0.1); }
+  50% { box-shadow: 0 0 80px rgba(212,175,55,0.2), 0 0 120px rgba(202,166,255,0.05); }
+}
+.visual-art img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* Values */
+.values-section {
+  padding: 6rem 3rem;
+  background: linear-gradient(135deg, rgba(202,166,255,0.03) 0%, rgba(212,175,55,0.03) 100%);
+  border-top: 1px solid rgba(212,175,55,0.08);
+  border-bottom: 1px solid rgba(212,175,55,0.08);
+  text-align: center;
+}
+.values-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem;
+  margin-top: 3rem;
+}
+.value-card {
+  padding: 2rem 1.5rem;
+  border: 1px solid rgba(212,175,55,0.1);
+  background: rgba(255,255,255,0.02);
+  transition: all 0.4s;
+}
+.value-card:hover {
+  border-color: rgba(212,175,55,0.3);
+  transform: translateY(-5px);
+}
+.value-icon-box {
+  width: 60px; height: 60px;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--gold-dim);
+}
+.value-icon-box img { width: 100%; height: 100%; object-fit: cover; }
+.value-name { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 0.7rem; }
+.value-desc { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.9rem; color: rgba(245,240,230,0.5); line-height: 1.6; }
+
+/* Brand statement */
+.statement-section {
+  padding: 8rem 3rem;
+  text-align: center; position: relative;
+}
+.statement-quote {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 300;
+  color: var(--cream); line-height: 2; max-width: 800px; margin: 0 auto;
+}
+.statement-quote em { color: var(--gold); font-style: normal; }
+.statement-sig {
+  margin-top: 3rem; font-family: 'Cinzel', serif;
+  font-size: 0.7rem; letter-spacing: 0.4em; color: rgba(212,175,55,0.5);
+}
+
+@media (max-width: 768px) {
+  .story-section { flex-direction: column !important; padding: 3rem 1.5rem; }
+  .values-section, .statement-section { padding: 3rem 1.5rem; }
+  .visual-art { width: 220px; height: 220px; }
+}
+</style>
+</head>
+<body>
+<canvas class="particle-canvas" id="particleCanvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">✦ The Velvet Vault</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Shop</a></li>
+    <li><a href="about.html" style="color:var(--gold)">Our Story</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="openCart()" style="position:relative">🛍️ <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+  </div>
+</nav>
+
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header"><span class="cart-title">Your Vault ✦</span><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cartTotal">₹0</span></div>
+    <a href="purchase.html" class="btn-solid" style="display:block;text-align:center;text-decoration:none">Checkout →</a>
+  </div>
+</div>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<div class="page-content" style="padding-top:0">
+
+  <section class="about-hero" id="heroSection">
+    <div class="about-hero-bg" id="parallaxBg"></div>
+    <div class="about-hero-content">
+      <p class="about-eyebrow">✦ Est. 2026 · The Brand Mythos</p>
+      <h1 class="about-hero-title">Our Story</h1>
+      <div class="section-divider" style="margin:1.5rem 0">
+        <div class="sdiv-line"></div><div class="sdiv-dot"></div><div class="sdiv-line rev"></div>
+      </div>
+      <p class="about-hero-quote">
+        "We do not sell accessories.<br>
+        We create pieces that hold emotion, memory, and identity."
+      </p>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-text" data-reveal>
+      <div class="story-number">01</div>
+      <p class="story-chapter">The Origin</p>
+      <h2 class="story-heading">Born from a Dream</h2>
+      <p class="story-body">
+        The Velvet Vault was born in a candlelit atelier, where a single question echoed through the silence: 
+        <em style="color:var(--gold);font-style:italic">what if luxury was not about price, but about feeling?</em>
+        <br><br>
+        Founded by artisans who believed that adornment is a language — spoken not in words, but in the weight of a pendant, the glint of a bracelet, the whisper of silk against gold.
+      </p>
+    </div>
+    <div class="story-visual" data-reveal>
+      <div class="visual-art">
+        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80" alt="Atelier">
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-text" data-reveal>
+      <div class="story-number">02</div>
+      <p class="story-chapter">The Craft</p>
+      <h2 class="story-heading">Every Piece, a Promise</h2>
+      <p class="story-body">
+        We source only from master craftspeople whose families have shaped metal and stone for generations. 
+        Every clasp is set by hand. Every surface catches light deliberately.
+      </p>
+    </div>
+    <div class="story-visual" data-reveal>
+      <div class="visual-art">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" alt="Jewelry Craft">
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-text" data-reveal>
+      <div class="story-number">03</div>
+      <p class="story-chapter">The Promise</p>
+      <h2 class="story-heading">Emotion, Worn Forever</h2>
+      <p class="story-body">
+        The day your gift arrives, the day you put on that necklace before the mirror — that is our craft.
+        We create heirlooms for the modern soul. Timeless, yet urgent. Precious, yet deeply personal.
+      </p>
+    </div>
+    <div class="story-visual" data-reveal>
+      <div class="visual-art">
+        <img src="https://images.unsplash.com/photo-1576053139778-7e32f2ae3cfd?auto=format&fit=crop&w=600&q=80" alt="Heirloom">
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="section-header">
+      <p class="section-eyebrow">✦ What We Stand For</p>
+      <h2 class="section-title">The Vault's Pillars</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon-box">
+            <img src="https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?auto=format&fit=crop&w=200&q=80" alt="Ethical">
+        </div>
+        <div class="value-name">Ethical Craft</div>
+        <div class="value-desc">Sourced with conscience, made with devotion</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon-box">
+            <img src="https://images.unsplash.com/photo-1512633017083-67231aba710d?auto=format&fit=crop&w=200&q=80" alt="Emotional">
+        </div>
+        <div class="value-name">Emotional Design</div>
+        <div class="value-desc">Every piece tells a story worth keeping</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon-box">
+            <img src="https://images.unsplash.com/photo-1531995811006-35cb42e1a022?auto=format&fit=crop&w=200&q=80" alt="Timeless">
+        </div>
+        <div class="value-name">Timeless Beauty</div>
+        <div class="value-desc">Beyond trends. Into eternity.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon-box">
+            <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=200&q=80" alt="Rare">
+        </div>
+        <div class="value-name">Rare Excellence</div>
+        <div class="value-desc">Limited in number. Infinite in quality.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement-section">
+    <div class="section-divider" style="margin-bottom:3rem">
+      <div class="sdiv-line"></div><div class="sdiv-dot"></div><div class="sdiv-line rev"></div>
+    </div>
+    <p class="statement-quote">
+      "Elegance is not worn. It is felt — in the moment it is chosen,<br>
+      in the breath before it is gifted, in the <em>decades</em> it is remembered."
+    </p>
+    <div class="statement-sig">✦ &nbsp; The Velvet Vault &nbsp; ✦</div>
+    <div style="margin-top:3rem">
+      <a href="home.html" class="btn-gold">Enter the Collection →</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">✦ The Velvet Vault ✦</div>
+    <div class="footer-links">
+      <a href="home.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="feedback.html">Feedback</a><a href="reviews.html">Reviews</a>
+    </div>
+    <p class="footer-copy">© 2026 The Velvet Vault. Luxury redefined.</p>
+  </footer>
+</div>
+
+<script src="shared.js"></script>
+<script>
+// Parallax Background
+window.addEventListener('scroll', () => {
+  const bg = document.getElementById('parallaxBg');
+  if (bg) bg.style.transform = `translateY(${window.scrollY * 0.4}px)`;
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('[data-reveal]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

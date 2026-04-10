@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Velvet Vault — Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.contact-hero {
+  height: 280px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  position: relative; overflow: hidden;
+}
+.contact-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(202,166,255,0.07) 0%, transparent 60%);
+}
+.contact-layout {
+  max-width: 1000px; margin: 0 auto; padding: 4rem 3rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+}
+.contact-info {}
+.contact-info-title {
+  font-family: 'Cinzel', serif; font-size: 1.1rem; letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--cream), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 1.5rem;
+}
+.contact-info-text {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  color: rgba(245,240,230,0.6); line-height: 1.9; margin-bottom: 2rem;
+}
+.contact-detail {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 0; border-bottom: 1px solid rgba(212,175,55,0.08);
+}
+.contact-detail-icon { font-size: 1.2rem; width: 30px; }
+.contact-detail-info {}
+.contact-detail-label { font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(212,175,55,0.5); }
+.contact-detail-value { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; color: rgba(245,240,230,0.7); margin-top: 0.2rem; }
+
+.contact-form-wrap {}
+.form-group { margin-bottom: 1.5rem; }
+.form-label {
+  display: block; font-size: 0.55rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: rgba(212,175,55,0.5); margin-bottom: 0.5rem;
+}
+.form-input {
+  width: 100%; background: rgba(255,255,255,0.02);
+  border: none; border-bottom: 1px solid rgba(212,175,55,0.2);
+  color: var(--cream); font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  padding: 0.7rem 0; outline: none; transition: border-color 0.3s;
+}
+.form-input:focus { border-color: rgba(212,175,55,0.5); }
+.form-input::placeholder { color: rgba(245,240,230,0.2); font-style: italic; }
+textarea.form-input { resize: none; height: 120px; padding: 0.7rem; border: 1px solid rgba(212,175,55,0.1); border-bottom: 1px solid rgba(212,175,55,0.2); }
+
+.submit-btn {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.9rem 2.5rem;
+  border: 1px solid rgba(212,175,55,0.4);
+  background: none; color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.3em;
+  cursor: none; transition: all 0.4s; overflow: hidden; position: relative;
+}
+.submit-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(212,175,55,0.1); transform: translateX(-100%); transition: transform 0.4s;
+}
+.submit-btn:hover::before { transform: translateX(0); }
+.submit-btn:hover { box-shadow: 0 0 30px rgba(212,175,55,0.2); }
+
+.contact-success {
+  display: none; text-align: center; padding: 3rem 2rem;
+  border: 1px solid rgba(212,175,55,0.2); background: rgba(212,175,55,0.03);
+  animation: fadeIn 0.6s ease;
+}
+.contact-success.show { display: block; }
+.contact-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+.contact-success-msg { font-family: 'Cormorant Garamond', serif; font-style: italic; color: rgba(245,240,230,0.7); }
+
+@media (max-width: 768px) {
+  .contact-layout { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+<canvas class="particle-canvas" id="particleCanvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">✦ The Velvet Vault</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Shop</a></li>
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html" style="color:var(--gold)">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="openCart()" style="position:relative">🛍️ <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+  </div>
+</nav>
+<div class="cart-panel" id="cartPanel"><div class="cart-header"><span class="cart-title">Your Vault ✦</span><button class="cart-close" onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cartTotal">₹0</span></div><a href="purchase.html" class="btn-solid" style="display:block;text-align:center;text-decoration:none">Checkout →</a></div></div>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<div class="page-content">
+  <div class="contact-hero">
+    <p style="font-size:0.6rem;letter-spacing:0.5em;text-transform:uppercase;color:var(--lavender);margin-bottom:1rem">✦ We'd love to hear from you</p>
+    <h1 style="font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);background:linear-gradient(135deg,var(--cream),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Get in Touch</h1>
+    <div class="section-divider" style="margin-top:1rem">
+      <div class="sdiv-line"></div><div class="sdiv-dot"></div><div class="sdiv-line rev"></div>
+    </div>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2 class="contact-info-title">The Vault is Always Open</h2>
+      <p class="contact-info-text">
+        Whether you seek assistance, wish to collaborate, or simply want to say hello — every message is received with the same care we put into our pieces.
+      </p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-info">
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-value">hello@thevelvelvault.in</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-info">
+          <div class="contact-detail-label">Atelier</div>
+          <div class="contact-detail-value">Bandra West, Mumbai — India</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🕐</div>
+        <div class="contact-detail-info">
+          <div class="contact-detail-label">Hours</div>
+          <div class="contact-detail-value">Mon–Sat, 10am–7pm IST</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📱</div>
+        <div class="contact-detail-info">
+          <div class="contact-detail-label">WhatsApp</div>
+          <div class="contact-detail-value">+91 98765 43210</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <div id="contactForm">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" id="cName" placeholder="How shall we address you?">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" id="cEmail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Message</label>
+          <textarea class="form-input" id="cMessage" placeholder="Tell us anything…"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitContact()">
+          Send Message <span>→</span>
+        </button>
+      </div>
+
+      <div class="contact-success" id="contactSuccess">
+        <div class="contact-success-icon">✦</div>
+        <h3 style="font-family:'Cinzel',serif;color:var(--gold);letter-spacing:0.2em;margin-bottom:0.7rem">Message Received</h3>
+        <p class="contact-success-msg">We'll respond within 24 hours, with all the care your message deserves.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">✦ The Velvet Vault ✦</div>
+    <div class="footer-links">
+      <a href="home.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="feedback.html">Feedback</a><a href="reviews.html">Reviews</a>
+    </div>
+    <p class="footer-copy">© 2026 The Velvet Vault. Luxury redefined.</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="shared.js"></script>
+<script>
+function submitContact() {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const msg = document.getElementById('cMessage').value.trim();
+  if (!name || !email.includes('@') || !msg) { showToast('Please fill all fields'); return; }
+  document.getElementById('contactForm').style.opacity = '0';
+  document.getElementById('contactForm').style.transform = 'translateY(-20px)';
+  document.getElementById('contactForm').style.transition = 'all 0.4s';
+  setTimeout(() => {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('contactSuccess').classList.add('show');
+  }, 400);
+}
+</script>
+</body>
+</html>
